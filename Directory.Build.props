@@ -1,0 +1,7 @@
+<Project>
+  <!-- Shared by every project under this folder. -->
+  <PropertyGroup>
+    <!-- Build to bin\Debug\ instead of bin\Debug\net10.0\. -->
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+</Project>
