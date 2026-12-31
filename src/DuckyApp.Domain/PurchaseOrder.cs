@@ -1,20 +1,19 @@
-﻿namespace DuckyApp.Domain
+﻿namespace DuckyApp.Domain;
+
+public class PurchaseOrder
 {
-    public class PurchaseOrder
-    {
-        public int Id { get; set; }
+    public int Id { get; set; }
 
-        // Shipmentへの外部キー。まだ受け取っていない注文はnull
-        public int? ShipmentId { get; set; }
+    // Shipmentへの外部キー。まだ受け取っていない注文はnull
+    public int? ShipmentId { get; set; }
 
-        public required string ShopName { get; set; }
+    public required string ShopName { get; set; }
 
-        public DateOnly OrderDate { get; set; }
+    public DateOnly OrderDate { get; set; }
 
-        public int DomesticShippingFee { get; set; }
-        
-        public int ServiceFee { get; set; }
+    public int DomesticShippingFee { get; set; }
 
-        public List<PurchaseItem> Items { get; set; } = [];
-    }
+    public int ServiceFee { get; set; }
+
+    public List<PurchaseItem> Items { get; set; } = [];
 }
