@@ -26,11 +26,17 @@ Claude Code がこのリポジトリで作業するときのルールです。�
 ## C#
 
 - 1ファイルにつき型は1つだけにする(class、record、interface、enum)。ファイル名は型の名前と同じにする。
+- 名前空間はファイルスコープで書く(`namespace X { }` ではなく `namespace X;`)。EF Core が自動で作る `Migrations/` のファイルは、そのままにする。
 - 受け取る DTO の名前は `RequestDto`、返す DTO の名前は `ResponseDto` で終わる(例: `CreatePurchaseOrderRequestDto`、`PurchaseOrderResponseDto`)。
 - DTO とエンティティは、プロパティだけのクラスにする。引数のあるコンストラクターや位置指定の record は使わず、`new PurchaseOrder { ... }` の形で作る。
 - DTO とエンティティの変換には AutoMapper を使い、`Profile` クラスは `DuckyApp.Business` に置く。ライセンスキーはリポジトリに入れない。
 - 金額は `int` にする(円だけを扱うため)。
 - 合計は DB に保存せず、毎回計算する。
+
+## .csproj
+
+- 空行を入れない。
+- インデントはタブにする。
 
 ## 画面(TypeScript / React)
 
