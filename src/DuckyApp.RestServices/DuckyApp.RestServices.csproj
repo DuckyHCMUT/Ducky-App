@@ -14,5 +14,6 @@
 	</ItemGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\DuckyApp.Infrastructure\DuckyApp.Infrastructure.csproj" />
+		<ProjectReference Include="..\DuckyApp.Business\DuckyApp.Business.csproj" />
 	</ItemGroup>
 </Project>

@@ -4,3 +4,36 @@ GET {{HostAddress}}/api/home
 Accept: application/json
 
 ###
+
+# 注文の一覧
+GET {{HostAddress}}/api/purchase-orders
+Accept: application/json
+
+###
+
+# 注文を1件取得
+GET {{HostAddress}}/api/purchase-orders/1
+Accept: application/json
+
+###
+
+# 注文を登録(201が返り、totalが1816になる)
+POST {{HostAddress}}/api/purchase-orders
+Content-Type: application/json
+
+{
+  "shopName": "BOOTH",
+  "orderDate": "2026-04-23",
+  "domesticShippingFee": 216,
+  "serviceFee": 0,
+  "items": [
+    { "productName": "品名A", "quantity": 1, "subtotal": 1600 }
+  ]
+}
+
+###
+
+# 注文を削除(204が返る。なければ404)
+DELETE {{HostAddress}}/api/purchase-orders/1
+
+###

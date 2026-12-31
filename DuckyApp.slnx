@@ -1,5 +1,7 @@
 <Solution>
+  <Project Path="src/DuckyApp.Business/DuckyApp.Business.csproj" />
   <Project Path="src/DuckyApp.Domain/DuckyApp.Domain.csproj" />
+  <Project Path="src/DuckyApp.Dtos/DuckyApp.Dtos.csproj" />
   <Project Path="src/DuckyApp.Infrastructure/DuckyApp.Infrastructure.csproj" />
   <Project Path="src/DuckyApp.RestServices/DuckyApp.RestServices.csproj" />
 </Solution>
