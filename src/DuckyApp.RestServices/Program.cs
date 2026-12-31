@@ -1,13 +1,8 @@
-using DuckyApp.Infrastructure;
+using DuckyApp.RestServices.Bootstrappers;
 using DuckyApp.RestServices.Features.Home;
-using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
-
-builder.Services.AddOpenApi();
-builder.Services.AddSingleton(TimeProvider.System);
-builder.Services.AddDbContext<DuckyDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DuckyDb")));
+builder.AddDuckyApp();
 
 var app = builder.Build();
 
@@ -15,6 +10,8 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+
+app.MapControllers();
 
 // Every endpoint lives under /api, so the frontend can share the same origin.
 var api = app.MapGroup("/api");
