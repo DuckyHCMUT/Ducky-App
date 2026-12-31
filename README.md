@@ -12,7 +12,7 @@ DuckyHCMUT向けの多目的アプリケーション。自身のさらなる成�
 
 ## 起動方法
 
-必要なもの: .NET 10 SDK、Node.js
+必要なもの: .NET 10 SDK、Node.js 24 以降
 
 リポジトリのルートで実行します。API と画面がまとめて起動し、ブラウザーが開きます。
 
@@ -36,3 +36,11 @@ npm run dev --prefix src/DuckyApp.Web
 ```
 
 ブラウザーで http://localhost:5173 を開きます。`/api` へのリクエストは Vite が API(http://localhost:5199)へ転送します。
+
+## コードチェック
+
+ESLint で画面側のコードを確認します。末尾に `-- --fix` を付けると、直せるものは自動で修正されます。
+
+```powershell
+npm run lint --prefix src/DuckyApp.Web
+```
