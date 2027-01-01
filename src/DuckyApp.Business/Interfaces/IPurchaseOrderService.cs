@@ -9,4 +9,5 @@ public interface IPurchaseOrderService
     Task<PurchaseOrderResponseDto?> GetByIdAsync(int orderId);
     Task<PurchaseOrderResponseDto> CreateAsync(CreatePurchaseOrderRequestDto requestDto);
     Task<bool> DeleteAsync(int orderId);
+    Task<PurchaseOrderResponseDto?> UpdateAsync(int orderId, UpdatePurchaseOrderRequestDto requestDto);
 }

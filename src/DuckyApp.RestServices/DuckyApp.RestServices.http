@@ -33,6 +33,68 @@ Content-Type: application/json
 
 ###
 
+# 注文を編集(200が返り、商品は品名Bの1つだけ、totalは1216になる)
+PUT {{HostAddress}}/api/purchase-orders/1
+Content-Type: application/json
+
+{
+  "shopName": "BOOTH",
+  "orderDate": "2026-04-23",
+  "domesticShippingFee": 216,
+  "serviceFee": 0,
+  "items": [
+    { "productName": "品名B", "quantity": 1, "subtotal": 1000 }
+  ]
+}
+
+###
+
+# ない注文を編集(404が返る)
+PUT {{HostAddress}}/api/purchase-orders/999999
+Content-Type: application/json
+
+{
+  "shopName": "BOOTH",
+  "orderDate": "2026-04-23",
+  "domesticShippingFee": 216,
+  "serviceFee": 0,
+  "items": [
+    { "productName": "品名B", "quantity": 1, "subtotal": 1000 }
+  ]
+}
+
+###
+
+# 商品の中に null がある(400が返る)
+PUT {{HostAddress}}/api/purchase-orders/1
+Content-Type: application/json
+
+{
+  "shopName": "BOOTH",
+  "orderDate": "2026-04-23",
+  "domesticShippingFee": 216,
+  "serviceFee": 0,
+  "items": [null]
+}
+
+###
+
+# 送料が上限を超えている(400が返る)
+PUT {{HostAddress}}/api/purchase-orders/1
+Content-Type: application/json
+
+{
+  "shopName": "BOOTH",
+  "orderDate": "2026-04-23",
+  "domesticShippingFee": 10000001,
+  "serviceFee": 0,
+  "items": [
+    { "productName": "品名B", "quantity": 1, "subtotal": 1000 }
+  ]
+}
+
+###
+
 # 注文を削除(204が返る。なければ404)
 DELETE {{HostAddress}}/api/purchase-orders/1
 

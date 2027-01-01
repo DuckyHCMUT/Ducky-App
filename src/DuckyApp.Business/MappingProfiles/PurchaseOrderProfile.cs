@@ -11,6 +11,7 @@ public class PurchaseOrderProfile : Profile
     {
         // MemberList.Source: DTO側の項目がすべて使われているかを確認する
         CreateMap<CreatePurchaseOrderRequestDto, PurchaseOrder>(MemberList.Source);
+        CreateMap<UpdatePurchaseOrderRequestDto, PurchaseOrder>(MemberList.Source);
         CreateMap<CreatePurchaseItemRequestDto, PurchaseItem>(MemberList.Source);
 
         CreateMap<PurchaseItem, PurchaseItemResponseDto>();
