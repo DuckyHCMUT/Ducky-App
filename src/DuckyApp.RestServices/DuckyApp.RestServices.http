@@ -99,3 +99,84 @@ Content-Type: application/json
 DELETE {{HostAddress}}/api/purchase-orders/1
 
 ###
+
+# 配送の一覧
+GET {{HostAddress}}/api/shipments
+Accept: application/json
+
+###
+
+# 配送を1件取得
+GET {{HostAddress}}/api/shipments/1
+Accept: application/json
+
+###
+
+# 配送を登録(201が返る。orderIds は、まだ配送に入っていない注文の番号に変える)
+POST {{HostAddress}}/api/shipments
+Content-Type: application/json
+
+{
+  "deliveryMethod": "InternationalShipping",
+  "serviceFee": 300,
+  "proxyService": "代理サービスA",
+  "otherFee": 100,
+  "internationalShippingFee": 2000,
+  "notes": null,
+  "orderIds": [1, 2]
+}
+
+###
+
+# 同じ注文をもう一度使う(上の登録のあとで送ると、400が返る)
+POST {{HostAddress}}/api/shipments
+Content-Type: application/json
+
+{
+  "deliveryMethod": "InternationalShipping",
+  "serviceFee": 300,
+  "proxyService": "代理サービスA",
+  "otherFee": 100,
+  "internationalShippingFee": 2000,
+  "notes": null,
+  "orderIds": [1]
+}
+
+###
+
+# ない注文を使う(400が返る)
+POST {{HostAddress}}/api/shipments
+Content-Type: application/json
+
+{
+  "deliveryMethod": "InternationalShipping",
+  "serviceFee": 300,
+  "proxyService": "代理サービスA",
+  "otherFee": 100,
+  "internationalShippingFee": 2000,
+  "notes": null,
+  "orderIds": [999999]
+}
+
+###
+
+# ない受け取り方法を使う(400が返る)
+POST {{HostAddress}}/api/shipments
+Content-Type: application/json
+
+{
+  "deliveryMethod": "Unknown",
+  "serviceFee": 300,
+  "proxyService": "代理サービスA",
+  "otherFee": 100,
+  "internationalShippingFee": 2000,
+  "notes": null,
+  "orderIds": [1, 2]
+}
+
+###
+
+# 配送を削除(204が返り、注文は残る。なければ404)
+DELETE {{HostAddress}}/api/shipments/1
+
+###
