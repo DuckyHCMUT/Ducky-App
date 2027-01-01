@@ -5,6 +5,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.AddDuckyApp();
 
 var app = builder.Build();
+app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {

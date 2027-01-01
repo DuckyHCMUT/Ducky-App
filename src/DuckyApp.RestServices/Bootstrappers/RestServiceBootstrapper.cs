@@ -2,6 +2,7 @@
 using DuckyApp.Business.MappingProfiles;
 using DuckyApp.Business.Services;
 using DuckyApp.Infrastructure;
+using DuckyApp.RestServices.ExceptionHandlers;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json.Serialization;
 
@@ -19,6 +20,10 @@ public static class RestServiceBootstrapper
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddDbContext<DuckyDbContext>(options =>
             options.UseSqlServer(builder.Configuration.GetConnectionString("DuckyDb")));
+
+        // 例外の処理
+        builder.Services.AddProblemDetails();
+        builder.Services.AddExceptionHandler<OrderLockedExceptionHandler>();
 
         builder.AddBusinessServices();
     }

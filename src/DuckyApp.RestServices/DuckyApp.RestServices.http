@@ -176,6 +176,27 @@ Content-Type: application/json
 
 ###
 
+# 配送に入っている注文を編集(409が返る。URLの1は、上の配送に入れた注文の番号に変える)
+PUT {{HostAddress}}/api/purchase-orders/1
+Content-Type: application/json
+
+{
+  "shopName": "BOOTH",
+  "orderDate": "2026-04-23",
+  "domesticShippingFee": 216,
+  "serviceFee": 0,
+  "items": [
+    { "productName": "品名B", "quantity": 1, "subtotal": 1000 }
+  ]
+}
+
+###
+
+# 配送に入っている注文を削除(409が返る。URLの1は、上の配送に入れた注文の番号に変える)
+DELETE {{HostAddress}}/api/purchase-orders/1
+
+###
+
 # 配送を削除(204が返り、注文は残る。なければ404)
 DELETE {{HostAddress}}/api/shipments/1
 

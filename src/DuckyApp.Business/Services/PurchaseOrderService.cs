@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using DuckyApp.Business.Exceptions;
 using DuckyApp.Business.Interfaces;
 using DuckyApp.Domain;
 using DuckyApp.Dtos.RequestDto;
@@ -52,6 +53,8 @@ public class PurchaseOrderService(DuckyDbContext db, IMapper mapper) : IPurchase
             return false;
         }
 
+        ThrowIfShipped(order);
+
         db.PurchaseOrders.Remove(order); // 商品は DB のカスケード削除で一緒に消える
         await db.SaveChangesAsync();
 
@@ -69,8 +72,24 @@ public class PurchaseOrderService(DuckyDbContext db, IMapper mapper) : IPurchase
             return null;
         }
 
+        ThrowIfShipped(order);
+
         mapper.Map(requestDto, order); // 追跡中の order を上書きする
         await db.SaveChangesAsync();
         return mapper.Map<PurchaseOrderResponseDto>(order);
+    }
+
+    /// <summary>
+    /// 配送に入っている注文なら、例外を投げる
+    /// </summary>
+    /// <param name="order"></param>
+    /// <returns></returns>
+    /// <exception cref="OrderLockedException"></exception>
+    private static void ThrowIfShipped(PurchaseOrder order)
+    {
+        if (order.ShipmentId is not null)
+        {
+            throw new OrderLockedException();
+        }
     }
 }
