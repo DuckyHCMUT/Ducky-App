@@ -57,4 +57,20 @@ public class PurchaseOrderService(DuckyDbContext db, IMapper mapper) : IPurchase
 
         return true;
     }
+
+    public async Task<PurchaseOrderResponseDto?> UpdateAsync(int orderId, UpdatePurchaseOrderRequestDto requestDto)
+    {
+        var order = await db.PurchaseOrders
+            .Include(x => x.Items) // 商品も一緒に読み込む
+            .FirstOrDefaultAsync(x => x.Id == orderId);
+
+        if (order is null)
+        {
+            return null;
+        }
+
+        mapper.Map(requestDto, order); // 追跡中の order を上書きする
+        await db.SaveChangesAsync();
+        return mapper.Map<PurchaseOrderResponseDto>(order);
+    }
 }

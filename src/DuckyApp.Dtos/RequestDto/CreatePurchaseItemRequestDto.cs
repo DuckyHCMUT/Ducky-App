@@ -10,6 +10,6 @@ public class CreatePurchaseItemRequestDto
     [Range(1, int.MaxValue)]
     public int Quantity { get; set; }
 
-    [Range(0, int.MaxValue)]
+    [Range(0, 10_000_000)]
     public int Subtotal { get; set; }
 }

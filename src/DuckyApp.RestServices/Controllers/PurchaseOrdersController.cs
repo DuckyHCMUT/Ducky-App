@@ -47,4 +47,16 @@ public class PurchaseOrdersController(IPurchaseOrderService service) : Controlle
 
         return NoContent();
     }
+
+    [HttpPut("{id:int}")]
+    public async Task<ActionResult<PurchaseOrderResponseDto>> Update(int id, UpdatePurchaseOrderRequestDto order)
+    {
+        var updatedOrder = await service.UpdateAsync(id, order);
+        if (updatedOrder is null)
+        {
+            return NotFound();
+        }
+
+        return updatedOrder;
+    }
 }
