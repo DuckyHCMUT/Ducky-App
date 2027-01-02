@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
+import { PurchaseOrderForm } from '../purchase-orders/PurchaseOrderForm';
 import { PurchaseOrderList } from '../purchase-orders/PurchaseOrderList';
 import { getHome, type HomeResponse } from './homeApi';
 
 export function HomePage() {
   const [home, setHome] = useState<HomeResponse | null>(null);
   const [failed, setFailed] = useState(false);
+  // この画面で登録した回数。増えると、一覧が読み込み直される
+  const [createdCount, setCreatedCount] = useState(0);
 
   useEffect(() => {
     // StrictMode mounts twice in development; aborting discards the first request.
@@ -36,7 +39,8 @@ export function HomePage() {
       ) : (
         <p>読み込み中...</p>
       )}
-      <PurchaseOrderList />
+      <PurchaseOrderForm onCreated={() => setCreatedCount((count) => count + 1)} />
+      <PurchaseOrderList createdCount={createdCount} />
     </main>
   );
 }

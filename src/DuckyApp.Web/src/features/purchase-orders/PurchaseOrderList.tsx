@@ -2,7 +2,11 @@ import { useEffect, useState } from 'react';
 import { getPurchaseOrders, type PurchaseOrderResponse } from './purchaseOrderApi';
 import { PurchaseOrderRow } from './PurchaseOrderRow';
 
-export function PurchaseOrderList() {
+type PurchaseOrderListProps = {
+  createdCount: number;
+};
+
+export function PurchaseOrderList({ createdCount }: PurchaseOrderListProps) {
   // null は「まだ読み込んでいない」、空の配列は「注文が1件もない」
   const [orders, setOrders] = useState<PurchaseOrderResponse[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -11,7 +15,10 @@ export function PurchaseOrderList() {
     const controller = new AbortController();
 
     getPurchaseOrders(controller.signal)
-      .then(setOrders)
+      .then((loaded) => {
+        setOrders(loaded);
+        setFailed(false); // 前に失敗していても、読み込めたら一覧を出す
+      })
       .catch((error: unknown) => {
         // 画面が閉じられて中止したときは、エラーとして扱わない
         if (controller.signal.aborted) {
@@ -22,7 +29,7 @@ export function PurchaseOrderList() {
       });
 
     return () => controller.abort();
-  }, []);
+  }, [createdCount]); // 最初の表示と、createdCount が変わったときに読み込む
 
   return (
     <section>
