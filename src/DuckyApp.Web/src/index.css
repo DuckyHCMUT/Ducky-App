@@ -86,7 +86,22 @@ input {
 
 button {
   padding: 0.4rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
   font: inherit;
+}
+
+/* 主な操作(登録)のボタンだけ、色を付ける */
+button[type='submit'] {
+  border-color: #1a5fb4;
+  background: #1a5fb4;
+  color: #fff;
+}
+
+button:disabled {
+  opacity: 0.6;
 }
 
 .actions {

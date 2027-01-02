@@ -1,4 +1,5 @@
 import { FormField } from '../../components/FormField';
+import { MoneyField } from '../../components/MoneyField';
 import type { FieldErrors } from './purchaseOrderErrors';
 
 // 入力中の値。数字も、入力欄では文字列として扱う
@@ -27,6 +28,7 @@ export function PurchaseItemFields({ item, index, errors, canRemove, onChange, o
       <FormField
         label="商品名"
         type="text"
+        maxLength={500}
         value={item.productName}
         error={errors[`${name}.productName`]}
         onChange={(productName) => onChange({ ...item, productName })}
@@ -39,9 +41,8 @@ export function PurchaseItemFields({ item, index, errors, canRemove, onChange, o
           error={errors[`${name}.quantity`]}
           onChange={(quantity) => onChange({ ...item, quantity })}
         />
-        <FormField
+        <MoneyField
           label="小計(円)"
-          type="number"
           value={item.subtotal}
           error={errors[`${name}.subtotal`]}
           onChange={(subtotal) => onChange({ ...item, subtotal })}

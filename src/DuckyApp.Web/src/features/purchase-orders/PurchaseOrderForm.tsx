@@ -1,6 +1,8 @@
 import { useState, type SubmitEvent } from 'react';
 import { FormField } from '../../components/FormField';
+import { MoneyField } from '../../components/MoneyField';
 import { ApiValidationError } from '../../lib/apiClient';
+import { parseMoney } from '../../lib/money';
 import { createPurchaseOrder } from './purchaseOrderApi';
 import { toFieldErrors, type FieldErrors } from './purchaseOrderErrors';
 import { PurchaseItemFields, type PurchaseItemValues } from './PurchaseItemFields';
@@ -60,12 +62,12 @@ export function PurchaseOrderForm({ onCreated }: PurchaseOrderFormProps) {
       const order = await createPurchaseOrder({
         shopName: values.shopName,
         orderDate: values.orderDate,
-        domesticShippingFee: Number(values.domesticShippingFee),
-        serviceFee: Number(values.serviceFee),
+        domesticShippingFee: parseMoney(values.domesticShippingFee),
+        serviceFee: parseMoney(values.serviceFee),
         items: values.items.map((item) => ({
           productName: item.productName,
           quantity: Number(item.quantity),
-          subtotal: Number(item.subtotal),
+          subtotal: parseMoney(item.subtotal),
         })),
       });
       setValues(createEmptyOrder());
@@ -94,6 +96,7 @@ export function PurchaseOrderForm({ onCreated }: PurchaseOrderFormProps) {
             <FormField
               label="ショップ"
               type="text"
+              maxLength={50}
               value={values.shopName}
               error={fieldErrors.shopName}
               onChange={(shopName) => setValues({ ...values, shopName })}
@@ -101,22 +104,21 @@ export function PurchaseOrderForm({ onCreated }: PurchaseOrderFormProps) {
             <FormField
               label="注文日"
               type="date"
+              max="9999-12-31" // 年を4桁までにする
               value={values.orderDate}
               error={fieldErrors.orderDate}
               onChange={(orderDate) => setValues({ ...values, orderDate })}
             />
           </div>
           <div className="field-row">
-            <FormField
+            <MoneyField
               label="国内送料(円)"
-              type="number"
               value={values.domesticShippingFee}
               error={fieldErrors.domesticShippingFee}
               onChange={(domesticShippingFee) => setValues({ ...values, domesticShippingFee })}
             />
-            <FormField
+            <MoneyField
               label="手数料(円)"
-              type="number"
               value={values.serviceFee}
               error={fieldErrors.serviceFee}
               onChange={(serviceFee) => setValues({ ...values, serviceFee })}
