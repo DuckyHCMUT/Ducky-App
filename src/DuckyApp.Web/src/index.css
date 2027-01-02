@@ -51,3 +51,50 @@ th,
 .amount {
   text-align: right;
 }
+
+fieldset {
+  margin: 0 0 1rem;
+  padding: 0.5rem 1rem 1rem;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+
+fieldset.plain {
+  padding: 0;
+  border: 0;
+}
+
+.field {
+  flex: 1;
+  margin-bottom: 0.75rem;
+}
+
+.field-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.field label {
+  display: block;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.4rem;
+  font: inherit;
+}
+
+button {
+  padding: 0.4rem 1rem;
+  font: inherit;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.error {
+  margin: 0.25rem 0 0;
+  color: light-dark(#b3261e, #ffb4ab);
+}
