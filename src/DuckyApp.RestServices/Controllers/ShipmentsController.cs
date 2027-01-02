@@ -55,4 +55,17 @@ public class ShipmentsController(IShipmentService service) : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("{id:int}")]
+    public async Task<ActionResult<ShipmentResponseDto>> Update(int id, UpdateShipmentRequestDto requestDto)
+    {
+        // 入れられない注文があるときは、OrderUnavailableExceptionHandler が400を返す
+        var shipment = await service.UpdateAsync(id, requestDto);
+        if (shipment is null)
+        {
+            return NotFound();
+        }
+
+        return shipment;
+    }
 }

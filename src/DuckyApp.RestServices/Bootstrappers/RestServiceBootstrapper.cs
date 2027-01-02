@@ -24,6 +24,7 @@ public static class RestServiceBootstrapper
         // 例外の処理
         builder.Services.AddProblemDetails();
         builder.Services.AddExceptionHandler<OrderLockedExceptionHandler>();
+        builder.Services.AddExceptionHandler<OrderUnavailableExceptionHandler>();
 
         builder.AddBusinessServices();
     }

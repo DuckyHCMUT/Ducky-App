@@ -9,4 +9,5 @@ public interface IShipmentService
     Task<ShipmentResponseDto?> GetByIdAsync(int shipmentId);
     Task<ShipmentResponseDto?> CreateAsync(CreateShipmentRequestDto requestDto);
     Task<bool> DeleteAsync(int shipmentId);
+    Task<ShipmentResponseDto?> UpdateAsync(int shipmentId, UpdateShipmentRequestDto requestDto);
 }

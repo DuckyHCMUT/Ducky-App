@@ -11,6 +11,8 @@ public class ShipmentProfile : Profile
     {
         CreateMap<CreateShipmentRequestDto, Shipment>(MemberList.Source)
             .ForSourceMember(s => s.OrderIds, o => o.DoNotValidate()); // 注文はサービスで設定する
+        CreateMap<UpdateShipmentRequestDto, Shipment>(MemberList.Source)
+            .ForSourceMember(s => s.OrderIds, o => o.DoNotValidate()); // 注文はサービスで設定する
 
         CreateMap<Shipment, ShipmentResponseDto>()
             .ForMember(d => d.Total, o => o.MapFrom(s =>
