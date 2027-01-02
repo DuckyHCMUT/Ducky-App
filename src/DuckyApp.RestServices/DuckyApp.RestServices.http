@@ -197,6 +197,54 @@ DELETE {{HostAddress}}/api/purchase-orders/1
 
 ###
 
+# 配送を編集(200が返る。orderIds から外した注文2は消えず、shipmentId が null に戻る)
+PUT {{HostAddress}}/api/shipments/1
+Content-Type: application/json
+
+{
+  "deliveryMethod": "PickupInJapan",
+  "serviceFee": 500,
+  "proxyService": "代理サービスB",
+  "otherFee": 0,
+  "internationalShippingFee": 2500,
+  "notes": "入力ミスを修正",
+  "orderIds": [1]
+}
+
+###
+
+# ない配送を編集(404が返る)
+PUT {{HostAddress}}/api/shipments/999999
+Content-Type: application/json
+
+{
+  "deliveryMethod": "PickupInJapan",
+  "serviceFee": 500,
+  "proxyService": "代理サービスB",
+  "otherFee": 0,
+  "internationalShippingFee": 2500,
+  "notes": "入力ミスを修正",
+  "orderIds": [1]
+}
+
+###
+
+# ない注文を入れて編集(400が返り、配送は変わらない)
+PUT {{HostAddress}}/api/shipments/1
+Content-Type: application/json
+
+{
+  "deliveryMethod": "PickupInJapan",
+  "serviceFee": 500,
+  "proxyService": "代理サービスB",
+  "otherFee": 0,
+  "internationalShippingFee": 2500,
+  "notes": "入力ミスを修正",
+  "orderIds": [1, 999999]
+}
+
+###
+
 # 配送を削除(204が返り、注文は残る。なければ404)
 DELETE {{HostAddress}}/api/shipments/1
 

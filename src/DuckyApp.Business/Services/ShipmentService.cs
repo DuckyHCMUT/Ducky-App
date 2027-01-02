@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using DuckyApp.Business.Exceptions;
 using DuckyApp.Business.Interfaces;
 using DuckyApp.Domain;
 using DuckyApp.Dtos.RequestDto;
@@ -74,5 +75,38 @@ public class ShipmentService(DuckyDbContext db, IMapper mapper) : IShipmentServi
         await db.SaveChangesAsync();
 
         return true;
+    }
+
+    public async Task<ShipmentResponseDto?> UpdateAsync(int shipmentId, UpdateShipmentRequestDto requestDto)
+    {
+        var shipment = await db.Shipments
+            .Include(x => x.Orders) // 今の注文を読み込まないと、外す注文が EF Core に分からない
+            .FirstOrDefaultAsync(x => x.Id == shipmentId);
+
+        if (shipment is null)
+        {
+            return null;
+        }
+
+        // 同じ番号が2回あっても、下の件数の比較が正しくなるようにする
+        var orderIds = requestDto.OrderIds.Distinct().ToList();
+
+        // まだ配送に入っていない注文と、もともとこの配送に入っている注文だけ
+        var orders = await db.PurchaseOrders
+            .Include(x => x.Items) // 合計の計算に商品が必要
+            .Where(x => orderIds.Contains(x.Id) && (x.ShipmentId == null || x.ShipmentId == shipmentId))
+            .ToListAsync();
+
+        // 件数が足りなければ、存在しない注文か、別の配送に入っている注文がある
+        if (orders.Count != orderIds.Count)
+        {
+            throw new OrderUnavailableException();
+        }
+
+        mapper.Map(requestDto, shipment); // 追跡中の shipment を上書きする
+        shipment.Orders = orders; // 外した注文は消えず、EF Core が ShipmentId を null に戻す
+        await db.SaveChangesAsync();
+
+        return mapper.Map<ShipmentResponseDto>(shipment);
     }
 }
