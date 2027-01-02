@@ -1,5 +1,5 @@
 import type { KeyboardEvent } from 'react';
-import { addCommas, formatMoney, isMoneyText } from '../lib/money';
+import { addCommas, formatMoney, isMoneyText } from '../lib/money-helper';
 import { FormField } from './FormField';
 
 type MoneyFieldProps = {
