@@ -2,7 +2,7 @@ import { useState, type SubmitEvent } from 'react';
 import { FormField } from '../../components/FormField';
 import { MoneyField } from '../../components/MoneyField';
 import { ApiValidationError } from '../../lib/apiClient';
-import { parseMoney } from '../../lib/money';
+import { parseMoney } from '../../lib/money-helper';
 import { createPurchaseOrder } from './purchaseOrderApi';
 import { toFieldErrors, type FieldErrors } from './purchaseOrderErrors';
 import { PurchaseItemFields, type PurchaseItemValues } from './PurchaseItemFields';
