@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { PurchaseOrderList } from '../purchase-orders/PurchaseOrderList';
 import { getHome, type HomeResponse } from './homeApi';
 
 export function HomePage() {
@@ -35,6 +36,7 @@ export function HomePage() {
       ) : (
         <p>読み込み中...</p>
       )}
+      <PurchaseOrderList />
     </main>
   );
 }
