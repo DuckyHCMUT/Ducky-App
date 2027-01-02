@@ -17,3 +17,37 @@ main {
 .muted {
   opacity: 0.7;
 }
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.5rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+td ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+th,
+.nowrap {
+  white-space: nowrap;
+}
+
+.amount {
+  text-align: right;
+}
